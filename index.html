@@ -4,498 +4,470 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entrepreneurship · ريادة الأعمال</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Final exam review for the Entrepreneurship course: summaries of all 12 sessions with English meanings, a 173-question bank, mock finals, mistakes mode and flashcards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap">
 <style>
-/* Layout: one centered reading column, sticky tab bar, three views (plan / summary / quiz) */
+/* Layout: one centred reading column; sticky scrollable tab bar; seven views. */
 :root{
-  --bg:#f5f7f6; --surface:#ffffff; --fg:#17211e; --muted:#5b6a65; --line:#dfe6e3;
-  --accent:#0d6b57; --accent-soft:#e1f1ec; --hl:#b45309; --hl-soft:#fdf1e2;
-  --good:#15803d; --good-soft:#e5f5ea; --bad:#b91c1c; --bad-soft:#fbe8e8;
+  --bg:#ffffff; --surface:#ffffff; --sunk:#f3f6f5; --fg:#17211e; --muted:#5b6a65; --line:#e1e8e5;
+  --accent:#0d6b57; --accent-soft:#e1f1ec; --on-accent:#ffffff; --hl:#b45309; --hl-soft:#fdf1e2;
+  --good:#15803d; --good-soft:#e5f5ea; --bad:#b91c1c; --bad-soft:#fbe8e8; --en:#3b5bab;
   --display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
   --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1513; --surface:#17201d; --fg:#e6eeeb; --muted:#9aaba5; --line:#2a3632;
-  --accent:#4cc3a4; --accent-soft:#163a31; --hl:#f0a94b; --hl-soft:#3a2a14;
-  --good:#4ade80; --good-soft:#143322; --bad:#f87171; --bad-soft:#3a1717; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1513; --surface:#17201d; --fg:#e6eeeb; --muted:#9aaba5; --line:#2a3632;
-  --accent:#4cc3a4; --accent-soft:#163a31; --hl:#f0a94b; --hl-soft:#3a2a14;
-  --good:#4ade80; --good-soft:#143322; --bad:#f87171; --bad-soft:#3a1717; color-scheme:dark}
+  --bg:#0f1513; --surface:#17201d; --sunk:#121a17; --fg:#e6eeeb; --muted:#9aaba5; --line:#2a3632;
+  --accent:#4cc3a4; --accent-soft:#163a31; --on-accent:#0f1513; --hl:#f0a94b; --hl-soft:#3a2a14;
+  --good:#4ade80; --good-soft:#143322; --bad:#f87171; --bad-soft:#3a1717; --en:#93b4ff; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75;direction:rtl}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
-header.top{padding-block:28px 12px}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75;direction:rtl}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{padding-block:24px 8px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
-h1{font-size:1.75rem}
-.sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
-.exam{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+h1{font-size:1.6rem}
+h2{font-size:1.2rem}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.95rem}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.toggles{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.pill{font:600 .82rem var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:600}
-nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:20px}
-nav.tabs button{flex:1;font:600 .95rem var(--display);padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
-nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
-.steps input{width:22px;height:22px;margin-top:4px;accent-color:var(--accent)}
-.steps b{font-family:var(--display)}
-.time{color:var(--hl);font-weight:600;font-size:.85rem}
-.steps label{min-width:0}
-.go{display:inline-block;margin-top:6px;font:600 .85rem var(--body);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
-.note{background:var(--hl-soft);border-radius:12px;padding:14px 16px;margin-top:18px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;font:600 .92rem var(--display);padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:4px;border-radius:999px;background:var(--bad);color:#fff;font-size:.75rem;line-height:1.5}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.en{color:var(--en);font-style:normal;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.tr{color:var(--en);direction:ltr;text-align:left;margin:4px 0 0;font-size:.9rem}
+body.no-en .en,body.no-en .tr,body.no-en .qe,body.no-en .oe{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stack{display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:600 .92rem var(--body);padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.5;cursor:default}
+select,input[type=search]{font:500 .95rem var(--body);padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+.muted{color:var(--muted)}
+.note{background:var(--hl-soft);border-radius:12px;padding:14px 16px}
 .note h3{font-size:1rem;color:var(--hl);margin-bottom:4px}
-details.sess{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
-details.sess>summary{cursor:pointer;padding:16px;list-style:none;display:flex;gap:12px;align-items:center}
+/* plan */
+.days{display:grid;gap:12px}
+.day h3{font-size:1.05rem;margin-bottom:6px}
+.day .date{color:var(--hl);font-size:.85rem;font-weight:600}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:5px;accent-color:var(--accent);flex:none}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:center;font-size:.88rem}
+.bar .track{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent)}
+.bar .fill.low{background:var(--bad)}
+.bar .fill.mid{background:var(--hl)}
+.bar .pct{font-variant-numeric:tabular-nums;text-align:left;color:var(--muted)}
+/* summaries */
+.unit{margin:18px 0 8px;color:var(--muted);font:600 .9rem var(--display)}
+details.sess{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.sess>summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;gap:12px;align-items:center}
 details.sess>summary::-webkit-details-marker{display:none}
-.num{font:700 1rem var(--display);background:var(--accent);color:var(--surface);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
-summary h2{font-size:1.1rem}
+.num{font:700 .95rem var(--display);background:var(--accent);color:var(--on-accent);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+summary h2{font-size:1.05rem}
 summary .pg{color:var(--muted);font-size:.8rem;display:block;font-family:var(--body);font-weight:400}
-.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.body{padding:2px 16px 16px;border-top:1px solid var(--line)}
 .body h3{font-size:1rem;margin-top:18px;color:var(--accent)}
 .body p,.body ul,.body ol{margin:6px 0}
 .body ul,.body ol{padding-inline-start:22px}
+.body .go-q{margin-top:14px}
 mark{background:var(--hl-soft);color:var(--fg);padding:0 3px;border-radius:3px}
 .key{border-inline-start:3px solid var(--hl);padding-inline-start:10px;margin:8px 0}
+.formula{background:var(--sunk);border-radius:8px;padding:8px 12px;font-weight:600;margin:8px 0}
+.tip{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
 .tbl{overflow-x:auto;margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
 th{background:var(--accent-soft);color:var(--fg);font-family:var(--display);font-weight:500}
-.hot{color:var(--hl);font-weight:600;font-size:.8rem}
+.hot{color:var(--hl);font-weight:600;font-size:.8rem;font-family:var(--body)}
+/* questions */
 .qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .score{font:700 1.05rem var(--display);font-variant-numeric:tabular-nums}
-.btn{font:600 .9rem var(--body);padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.q .qt{font-weight:600;margin:0 0 10px}
-.q .qn{color:var(--muted);font-size:.8rem}
-.opts{display:grid;gap:8px}
-.opts button{text-align:right;font:500 .95rem var(--body);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.q .qt{font-weight:600;margin:0}
+.q .qe{color:var(--en);direction:ltr;text-align:left;margin:4px 0 0;font-size:.9rem}
+.q .qn{color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:right;font:500 .95rem var(--body);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);cursor:pointer;display:block;width:100%}
+.opts button .oe{display:block;color:var(--en);direction:ltr;text-align:left;font-size:.85rem}
 .opts button:disabled{cursor:default}
+.opts button.picked{border-color:var(--accent);background:var(--accent-soft)}
 .opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.why{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
-.result{background:var(--accent-soft);border-radius:14px;padding:16px;margin-top:8px}
-@media (prefers-reduced-motion:no-preference){.opts button{transition:background .15s,border-color .15s}}
-:root[data-theme="light"]{--bg:#ffffff;--surface:#ffffff;--line:#e3e8e6}
-.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.theme{flex:none;font:600 .85rem var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.why{margin:10px 0 0;font-size:.92rem;padding:8px 12px;border-radius:8px;background:var(--sunk)}
+.why b.ok{color:var(--good)} .why b.no{color:var(--bad)}
+.why .e{direction:ltr;text-align:left;display:block;color:var(--en)}
+.result{background:var(--accent-soft);border-radius:14px;padding:16px}
+.timer{font:700 1.1rem var(--display);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.sticky-bar{position:sticky;top:62px;z-index:4;background:var(--bg);padding-block:8px}
+/* flashcards */
+.flash{min-height:220px;display:grid;place-items:center;text-align:center;cursor:pointer;user-select:none;padding:24px}
+.flash .front{font:700 1.5rem var(--display)}
+.flash .back{font:600 1.25rem var(--body);color:var(--en);direction:ltr}
+.flash .hint{color:var(--muted);font-size:.85rem;margin-top:10px}
+.gloss td:last-child{direction:ltr;text-align:left;color:var(--en)}
+.empty{text-align:center;padding:28px 16px;color:var(--muted)}
+@media (max-width:480px){h1{font-size:1.35rem}.bar{grid-template-columns:minmax(0,1fr) 80px 42px}.sticky-bar{top:58px}}
+@media (prefers-reduced-motion:no-preference){.opts button,.bar .fill{transition:background .15s,border-color .15s,width .3s}}
 </style>
 <script>
 try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}
 </script>
-
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="topline"><h1>ريادة الأعمال · Entrepreneurship<br><small style="font-size:.6em;color:var(--muted)">الوحدة الأولى · Unit 1</small></h1><button class="theme" id="theme" type="button">☾ داكن</button></div>
-    <p class="sub">كل ما يدخل في الاختبار من صفحات الكتاب ٢٨–٧٩، مع اختبار تجريبي يصحح لك فوراً.</p>
-    <div class="exam"><span class="chip">٣٠ دقيقة</span><span class="chip">٢٠ سؤال</span><span class="chip">٢٠ درجة</span><span class="chip">٤ جلسات</span></div>
+    <div class="topline">
+      <div>
+        <h1>ريادة الأعمال · Entrepreneurship</h1>
+        <p class="sub">مراجعة الاختبار النهائي: الجلسات ١–١٢ كاملة <span class="en">· Final review, all 12 sessions</span></p>
+      </div>
+      <div class="toggles">
+        <button class="pill" id="enBtn" type="button" aria-pressed="true">EN</button>
+        <button class="pill" id="themeBtn" type="button">☾</button>
+      </div>
+    </div>
+    <div class="chips"><span class="chip">الاختبار ١٩ ديسمبر</span><span class="chip" id="countChip">١٧٣ سؤالاً</span><span class="chip">١٢ جلسة</span></div>
   </header>
 
   <nav class="tabs" role="tablist">
-    <button role="tab" id="t-plan" aria-selected="true" data-v="plan">١. خطتك</button>
-    <button role="tab" id="t-sum" aria-selected="false" data-v="sum">٢. الملخص</button>
-    <button role="tab" id="t-quiz" aria-selected="false" data-v="quiz">٣. الاختبار</button>
+    <button role="tab" data-v="plan" aria-selected="true">خطتي</button>
+    <button role="tab" data-v="sum" aria-selected="false">الملخص</button>
+    <button role="tab" data-v="prac" aria-selected="false">تدريب</button>
+    <button role="tab" data-v="mock" aria-selected="false">اختبار تجريبي</button>
+    <button role="tab" data-v="miss" aria-selected="false">أخطائي<span class="badge" id="missBadge" hidden>0</span></button>
+    <button role="tab" data-v="cards" aria-selected="false">بطاقات</button>
+    <button role="tab" data-v="gloss" aria-selected="false">مصطلحات</button>
   </nav>
 
   <!-- PLAN -->
-  <section id="v-plan">
-    <h2 style="font-size:1.25rem;margin-bottom:12px">ماذا تفعل الآن (ساعتان ونصف)</h2>
-    <ol class="steps">
-      <li><input type="checkbox" id="s1"><label for="s1"><span class="time">٤٠ دقيقة</span><br><b>اقرأ الملخص كاملاً مرة واحدة</b><br>افتح تبويب «الملخص» واقرأ الجلسات الأربع بالترتيب. لا تحفظ الآن، فقط افهم.<br><button class="go" data-goto="sum">افتح الملخص ←</button></label></li>
-      <li><input type="checkbox" id="s2"><label for="s2"><span class="time">٢٥ دقيقة</span><br><b>احفظ الأشياء المعلّمة بالبرتقالي</b><br>الأرقام والقوائم المعلّمة هي أكثر ما يأتي في الأسئلة: جدول المنشآت السعودية، SCAMPER، التحديات الأربعة، أعداد السمات.</label></li>
-      <li><input type="checkbox" id="s3"><label for="s3"><span class="time">٢٠ دقيقة</span><br><b>حل الاختبار التجريبي (٣٠ سؤال)</b><br>بدون ما تفتح الملخص. كل سؤال يصحح نفسه ويشرح لك السبب.<br><button class="go" data-goto="quiz">ابدأ الاختبار ←</button></label></li>
-      <li><input type="checkbox" id="s4"><label for="s4"><span class="time">٢٥ دقيقة</span><br><b>راجع أخطاءك فقط</b><br>كل سؤال غلطت فيه، ارجع لجزئه في الملخص واقرأه مرتين.</label></li>
-      <li><input type="checkbox" id="s5"><label for="s5"><span class="time">١٥ دقيقة</span><br><b>أعد الاختبار</b><br>اضغط «ابدأ من جديد». الهدف ٢٧ من ٣٠ أو أكثر.</label></li>
-      <li><input type="checkbox" id="s6"><label for="s6"><span class="time">آخر ٢٠ دقيقة</span><br><b>استرح وتجهّز</b><br>مرّ سريعاً على الجداول فقط، ثم توقف. لا تبدأ شيئاً جديداً.</label></li>
-    </ol>
+  <section id="v-plan" class="stack">
     <div class="note">
-      <h3>نصيحة لأسئلة الاختيار من متعدد</h3>
-      أكثر الأسئلة تكون «أيّ مما يلي <b>ليس</b> من...». لذلك اعرف كل قائمة كاملة وعدد عناصرها: ٥ أهمية، ٩ سمات، ٥ عوامل نجاح، ٥ تحديات في الجلسة الأولى، و٤ صعوبات في الثانية، و٤ تحديات في الرابعة.
+      <h3>كيف تستخدم الموقع <span class="en">How to use this</span></h3>
+      زر <b>EN</b> فوق يُظهر أو يُخفي الترجمة الإنجليزية لكل سؤال وكل مصطلح. كل سؤال تخطئ فيه ينتقل تلقائياً إلى «أخطائي»، ويخرج منها عندما تجيبه صح.
+      <p class="tr">The EN button shows/hides English for every question and term. Every question you get wrong goes to “My mistakes” and leaves when you get it right.</p>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="card">
+      <h2>مستواك في كل جلسة <span class="en">Your level per session</span></h2>
+      <p class="muted" style="margin:4px 0 12px">من إجاباتك في التدريب والاختبارات. الأحمر = ارجع لملخصها.</p>
+      <div class="bars" id="bars"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="resetStats" type="button">تصفير الإحصائيات</button><span class="muted" id="resetMsg" aria-live="polite"></span></div>
     </div>
   </section>
 
   <!-- SUMMARY -->
-  <section id="v-sum" hidden>
-    <details class="sess" open>
-      <summary><span class="num">١</span><h2>مفهوم ريادة الأعمال<span class="pg">صفحات الكتاب ٢٨–٤٥</span></h2></summary>
-      <div class="body">
-        <h3>التعريفات</h3>
-        <div class="key"><b>ريادة الأعمال (Daft):</b> عملية بدء عمل تجاري وتنظيم الموارد الضرورية له، <mark>مع افتراض المخاطر والمنافع</mark> المرتبطة به.</div>
-        <div class="key"><b>ريادة الأعمال (الشميمري):</b> <mark>إنشاء عمل حر يتسم بالإبداع ويتصف بالمخاطرة</mark>.</div>
-        <div class="key"><b>رائد الأعمال:</b> الشخص الذي لديه <mark>الإرادة والقدرة والإبداع</mark> لتحويل فكرة جديدة، أو تطوير فكرة قائمة، إلى مشروع ريادي.</div>
+  <section id="v-sum" hidden></section>
 
-        <h3>قصة Fred Smith (مؤسس FedEx)</h3>
-        <p>وُلد عام ١٩٤٤ في ولاية ميسيسيبي، ودرس في جامعة <mark>Yale</mark>. قدّم فكرة نقل الطرود حول العالم خلال يومين، فأعطاه أستاذه تقدير <mark>«مقبول»</mark>. بدأ بحوالي <mark>٨ طرود</mark> وخسر في البداية ثم نجح.</p>
-        <ul><li>أن تتقن ما تفعله، وتفعل ما تتقنه.</li><li>رائد الأعمال الناجح هو الذي يواجه الظروف الصعبة.</li></ul>
-
-        <h3>أهمية ريادة الأعمال <span class="hot">(٥)</span></h3>
-        <ol>
-          <li>دعم الاقتصاد الوطني، متوافقاً مع رؤية 2030 <mark>المحور الثاني: اقتصاد مزدهر</mark></li>
-          <li>تنمية التفكير الإبداعي الخلّاق</li>
-          <li>تحفيز الأفراد على تقبّل المخاطرة ومعرفة أساليب إدارتها</li>
-          <li>خلق فرص وظيفية جديدة</li>
-          <li>نشر ثقافة العمل الحر</li>
-        </ol>
-
-        <h3>سمات رائد الأعمال <span class="hot">(٩)</span></h3>
-        <ol>
-          <li><b>التوكل على الله</b></li>
-          <li><b>الإبداع:</b> جوهر الاستثمار الحر والقوة الدافعة لزيادة الثروة</li>
-          <li><b>الحماس:</b> الحيوية والتفاؤل</li>
-          <li><b>العمل ضمن فريق</b></li>
-          <li><b>التماسك والثبات</b></li>
-          <li><b>المخاطرة:</b> بين المخاطرة والعائد <mark>ارتباط إيجابي</mark>، ويجب أن تكون <mark>مدروسة</mark></li>
-          <li><b>الاستخدام الأمثل للموارد:</b> يحقق مبدأ الكفاءة الاقتصادية</li>
-          <li><b>اغتنام الفرص</b></li>
-          <li><b>التخطيط الجيد:</b> «التدبير الذي يرمي إلى مواجهة المستقبل بخطط منظمة سلفاً لتحقيق أهداف محددة»</li>
-        </ol>
-        <p>مقولة: <b>No pain, No gain</b> أي لا مكسب بدون ألم.</p>
-
-        <h3>عوامل نجاح رائد الأعمال <span class="hot">(٥)</span></h3>
-        <ol>
-          <li>تحمّل مسؤولية حياتك بنسبة <mark>١٠٠٪</mark></li>
-          <li>تخيّل ما تريده وحقّق ما تتخيله (قائمة لـ ٥ أو ١٠ سنوات)</li>
-          <li>تصرّف وكأنه من المستحيل أن تفشل، مع الأخذ بالأسباب</li>
-          <li>ابدأ بالعمل وتعلّم من أخطائك</li>
-          <li>قسّم الأهداف الكبيرة إلى أهداف صغيرة (خريطة ذهنية)</li>
-        </ol>
-
-        <h3>التحديات التي تواجه رائد الأعمال <span class="hot">(٥)</span></h3>
-        <ol>
-          <li>الإحباط الناشئ عن الفشل</li>
-          <li>المخاطرة (خسارة الاستثمار)</li>
-          <li>تحمّل المسؤولية الكاملة</li>
-          <li>ساعات العمل الطويلة</li>
-          <li>عدم استقرار الدخل والمستوى المعيشي</li>
-        </ol>
-
-        <h3>الابتكار الاجتماعي</h3>
-        <p><b>مفهومه:</b> تطوير وتبنّي حلول إبداعية لمواجهة التحديات الاجتماعية والبيئية والاقتصادية المعقدة.</p>
-        <p><b>هدفه:</b> تحسين جودة الحياة، وتعزيز المساواة، وتحقيق التنمية المستدامة لجميع شرائح المجتمع.</p>
-        <p><b>محاور رؤية 2030 الثلاثة:</b> <mark>مجتمع حيوي، اقتصاد مزدهر، وطن طموح</mark>.</p>
-        <p><b>متطلباته (٣):</b></p>
-        <ol>
-          <li>توفر معارف حول مفهوم الابتكارات الاجتماعية</li>
-          <li>أنظمة وكيانات: <mark>معامل، حاضنات، مسرّعات</mark></li>
-          <li>شراكات بين القطاعات: <mark>الحكومي والخاص وغير الربحي</mark></li>
-        </ol>
-
-        <h3>المقاييس في الكتاب</h3>
-        <p><b>مقياس الإبداع (الحمادي ٢٠١٠):</b> ٥٠ سؤالاً، والمجموع يُقسم على <mark>٢٥٠</mark>.</p>
-        <div class="tbl"><table>
-          <tr><th>النسبة</th><th>النتيجة</th></tr>
-          <tr><td>٨١–١٠٠٪</td><td>مبدع جداً</td></tr>
-          <tr><td>٦١–٨٠٪</td><td>مبدع</td></tr>
-          <tr><td>٤١–٦٠٪</td><td>متوسط الإبداع</td></tr>
-          <tr><td>٢١–٤٠٪</td><td>ضعيف الإبداع</td></tr>
-          <tr><td>٠–٢٠٪</td><td>غير مبدع</td></tr>
-        </table></div>
-        <p><b>استبيان سمات رائد الأعمال (الشلبي ٢٠١٠):</b> ٥٠ سؤالاً و١٠ سمات، لكل سمة ٢٥ درجة. إذا كان مجموعك <mark>١٧٥ من ٢٥٠ فأكثر</mark> فلديك سمات صاحب العمل.</p>
-        <p>السمات العشر: البحث عن الفرصة، الإقدام على المخاطرة، التطلع إلى الكفاءة، المثابرة، الالتزام بالعمل، البحث عن المعلومات، تحديد الهدف بوضوح، التخطيط والمراقبة، الإقناع والتجارب، الاستقلالية والثقة بالنفس.</p>
-        <p>مقولة رالف و. إمرسون: «إن العالم يفسح الطريق للمرء الذي يعرف إلى أين هو ذاهب».</p>
-      </div>
-    </details>
-
-    <details class="sess">
-      <summary><span class="num">٢</span><h2>ريادة الأعمال والمنشآت الصغيرة والمتوسطة<span class="pg">صفحات الكتاب ٤٦–٥٤</span></h2></summary>
-      <div class="body">
-        <h3>قصة باجة</h3>
-        <p>بدأت بـ<mark>سيارة تبيع المكسرات</mark> في الميادين، ثم فُتح أول محل في <mark>الرياض عام ١٩٩٧</mark>. ميزتها التنافسية <mark>تحميص المكسرات أمام العملاء</mark>. وصلت إلى ١٠٠ معرض في ٣٠ مدينة و١٥٢ منتجاً.</p>
-        <ul><li>فهم احتياجات المستهلك والعمل على تلبيتها</li><li>الإصرار والتحدي والعمل الجاد الطموح</li><li>اجعل النجاح دائماً نصب عينيك</li></ul>
-
-        <h3>المفهوم</h3>
-        <div class="key">مشروع <mark>مستقل في ملكيته وإدارته</mark>، وغالباً ما يستحوذ على حصة من السوق.</div>
-
-        <h3>معايير تحديد المشروع الصغير والمتوسط <span class="hot">(٤)</span></h3>
-        <ol><li>عدد العاملين</li><li>حجم رأس المال المستثمر</li><li>حجم المبيعات</li><li>حصة المنشأة في السوق</li></ol>
-
-        <h3>التعريف السعودي <span class="hot">مهم جداً</span></h3>
-        <p>أقرّه مجلس إدارة الهيئة العامة للمنشآت الصغيرة والمتوسطة:</p>
-        <div class="tbl"><table>
-          <tr><th></th><th>متناهية الصغر</th><th>صغيرة</th><th>متوسطة</th></tr>
-          <tr><td>العمالة</td><td><mark>١–٥</mark></td><td><mark>٦–٤٩</mark></td><td><mark>٥٠–٢٤٩</mark></td></tr>
-          <tr><td>المبيعات (ريال)</td><td>لا تزيد عن ٣ ملايين</td><td>٣ ملايين إلى أقل من ٤٠ مليون</td><td>٤٠ مليون إلى أقل من ٢٠٠ مليون</td></tr>
-        </table></div>
-
-        <h3>الفرق بين المشروع الريادي والمنشأة الصغيرة والمتوسطة</h3>
-        <div class="tbl"><table>
-          <tr><th></th><th>المشروع الريادي</th><th>المنشأة الصغيرة والمتوسطة</th></tr>
-          <tr><td>فترة التأسيس</td><td>ضبابية الرؤية</td><td>واضحة وروتينية</td></tr>
-          <tr><td>المخاطرة</td><td>عالية لكن محسوبة</td><td>لا توجد (عمل تقليدي)</td></tr>
-          <tr><td>الإبداع</td><td>تحويل أفكار إبداعية إلى منتج أو خدمة</td><td>لا يوجد</td></tr>
-          <tr><td>الهدف</td><td>حل مشكلة وإضافة قيمة</td><td>زيادة الإيرادات والكسب</td></tr>
-          <tr><td>السوق</td><td>سوق جديد</td><td>واضح وموجود مسبقاً</td></tr>
-          <tr><td>التمويل</td><td>مستثمرون وجولات استثمارية</td><td>شخصي</td></tr>
-          <tr><td>الإدارة</td><td>كوادر محترفة وعالية التكلفة</td><td>ذاتية</td></tr>
-          <tr><td>أمثلة</td><td>Amazon، WhatsApp، فطور فارس، طائرات الدرون، Foodics</td><td>مغسلة، حلاق، ورشة، مشغل، محل ملابس</td></tr>
-        </table></div>
-
-        <h3>دوافع إنشاء المشروع الصغير <span class="hot">(٣)</span></h3>
-        <p>تحقيق الذات، الاستقلالية، الرغبة في تحقيق الأرباح.</p>
-
-        <h3>سمات المشروعات الصغيرة والمتوسطة <span class="hot">(٤)</span></h3>
-        <ol>
-          <li>الاعتماد على تقنيات بسيطة في الإنتاج</li>
-          <li>القدرة على تسويق منتجاتها بتكلفة أقل</li>
-          <li><mark>عدم الفصل بين الملكية والإدارة</mark></li>
-          <li>انخفاض رأس المال اللازم لإنشائها</li>
-        </ol>
-
-        <h3>الإحصائيات</h3>
-        <p>في أمريكا تمثل المشروعات الصغيرة <mark>٩٧٪</mark> من المشروعات، وتسهم بحوالي <mark>٣٤٪</mark> من الناتج القومي، و<mark>٥٨٪</mark> من فرص العمل.</p>
-        <div class="tbl"><table>
-          <tr><th>الدولة</th><th>نسبة المساهمة في فرص العمل</th></tr>
-          <tr><td>كندا</td><td>٣٣٪</td></tr><tr><td>اليابان</td><td>٥٥.٧٪</td></tr><tr><td>الفلبين</td><td>٧٤٪</td></tr><tr><td>إندونيسيا</td><td>٨٨٪</td></tr><tr><td>كوريا الجنوبية</td><td>٣٥٪</td></tr>
-        </table></div>
-        <p>القاعدة المتفق عليها: المشروعات الكبيرة لا تنمو ولا تنجح إذا لم توجد مشروعات صغيرة توفر احتياجاتها وتشتري منتجاتها.</p>
-
-        <h3>أهمية المشروعات الصغيرة والمتوسطة <span class="hot">(٦)</span></h3>
-        <ol>
-          <li>مصدر منافسة يحدّ من قدرة المنشآت الكبيرة على التحكم في الأسعار</li>
-          <li>توليد فرص العمل (المصدر الرئيس للوظائف)</li>
-          <li>بيئة عمل ملائمة: صاحب المشروع والعاملون جنباً إلى جنب</li>
-          <li>تلبية حاجات المستهلك</li>
-          <li>تنمية المناطق الأقل حظاً في النمو</li>
-          <li>مجالات خصبة لتطوير الإبداعات والأفكار</li>
-        </ol>
-
-        <h3>الصعوبات التي تواجهها <span class="hot">(٤)</span></h3>
-        <ol>
-          <li><b>الإجراءات الحكومية:</b> في المملكة أصبح السجل التجاري والتراخيص إلكترونية</li>
-          <li><b>ارتفاع تكاليف التشغيل:</b> بسبب التضخم وارتفاع الأجور والمواد الخام</li>
-          <li><b>التمويل:</b> المملكة تقدم <mark>قروضاً حسنة بدون فوائد</mark> بعد التأكد من دراسة الجدوى</li>
-          <li><b>المنافسة:</b> <mark>الهاجس الأكبر</mark>، والحل: الدراسة التسويقية الدقيقة للسوق والمنافسين</li>
-        </ol>
-      </div>
-    </details>
-
-    <details class="sess">
-      <summary><span class="num">٣</span><h2>توليد الأفكار للمشاريع الريادية<span class="pg">صفحات الكتاب ٥٥–٦٩</span></h2></summary>
-      <div class="body">
-        <h3>القصص</h3>
-        <p><b>Marphn Ston:</b> اخترع المصاصة من الورق المقوى والمطلي بالبارافين، وحصل على براءة الاختراع <mark>١٨٨٨</mark>، وانتشرت في أمريكا بحلول ١٨٩٠.</p>
-        <p><b>Joseph Fredman:</b> صمّم المصاصة <mark>القابلة للطي</mark> لابنته، وسجّل البراءة <mark>١٩٣٧</mark>. وُجّهت أولاً للمستشفيات، وباعها لشركة ميريلاندكاب عام <mark>١٩٦٩</mark>.</p>
-        <ul><li>لا تحتقر فكرة مهما كانت بسيطة</li><li>لا تعتمد على الحلول السائدة، فكّر في الحل المختلف</li><li>ليس هناك مشروع غير قابل للتنفيذ</li></ul>
-
-        <h3>أنواع المشاريع الريادية</h3>
-        <p><b>١) حسب طبيعة المشروع:</b></p>
-        <ul>
-          <li><b>صناعية:</b> تحويل المدخلات (مواد خام، آلات، عمال) إلى منتجات نهائية</li>
-          <li><b>زراعية:</b> استصلاح الأراضي، الإنتاج الحيواني، الاستزراع السمكي</li>
-          <li><b>خدمية:</b> لا تنتج سلعاً ملموسة، مثل التعليم والصحة والبنوك والتأمين</li>
-          <li><b>تجارية:</b> وسيط بين المنتج والمستهلك، من تجار الجملة إلى التجزئة</li>
-        </ul>
-        <p><b>٢) حسب درجة الإبداع:</b></p>
-        <ul>
-          <li><b>أعمال ابتكارية بحتة:</b> تحويل فكرة جديدة إلى منتج، مثل <mark>ستيف جوبز وآبل</mark></li>
-          <li><b>أعمال مطوّرة من أفكار ومعلومات وتكنولوجيا متوفرة:</b> مثل <mark>التعلم عن بعد</mark></li>
-        </ul>
-        <p><b>٣) حسب الشكل القانوني:</b> منشأة فردية، شركات أشخاص، شركات أموال.</p>
-
-        <h3>مصادر الأفكار الريادية <span class="hot">(٥)</span></h3>
-        <ol>
-          <li>المهارات والخبرات</li>
-          <li>الاحتياجات العامة (عبر الأبحاث التسويقية)</li>
-          <li>المشكلات الحالية</li>
-          <li>النشاطات اليومية، مثل حل مشكلة النقل والزحام</li>
-          <li>مصادر أخرى: براءات الاختراع، التقارير السنوية، بيانات الاستيراد والتصدير، المعارض، الجمعيات الخيرية ومراكز المواهب، المنشورات الحكومية</li>
-        </ol>
-
-        <h3>خطوات تقييم الفكرة الريادية <span class="hot">(٧)</span></h3>
-        <ol>
-          <li>تحديد الخدمة أو المنتج</li>
-          <li>الاستخدام والتطبيق</li>
-          <li>مستوى الإنتاج (شركة كبيرة، متوسطة، صغيرة، إنتاج منزلي)</li>
-          <li>التكلفة</li>
-          <li>المنافسة (دراسة العرض والطلب)</li>
-          <li>الصعوبات التقنية</li>
-          <li>المبيعات السنوية وهامش الربح</li>
-        </ol>
-
-        <h3>استراتيجية SCAMPER <span class="hot">مهم جداً</span></h3>
-        <p>اقترحها <mark>Bob Eberle</mark>، وتتكون من ٧ استراتيجيات:</p>
-        <div class="tbl"><table>
-          <tr><th>الحرف</th><th>الاستراتيجية</th><th>مثال الكتاب</th></tr>
-          <tr><td>S</td><td>الاستبدال</td><td>استبدال الأشياء أو الأماكن أو الأشخاص أو الأفكار</td></tr>
-          <tr><td>C</td><td>التجميع (الدمج)</td><td>الطائرة مع السيارة</td></tr>
-          <tr><td>A</td><td>التكييف</td><td>قلم يُصدر عطراً، مفتاح يصبح ملعقة</td></tr>
-          <tr><td>M</td><td>التعديل (تكبير أو تصغير)</td><td>السيارة تقيس المسافات، فماذا لو قاست الأوزان؟</td></tr>
-          <tr><td>P</td><td>الاستخدام في أغراض أخرى</td><td>زيت الذرة وقوداً، قشر البصل لتلوين اللوحة</td></tr>
-          <tr><td>E</td><td>الحذف (الإلغاء)</td><td>كتاب نحذف كلماته ونبقي الصور</td></tr>
-          <tr><td>R</td><td>العكس (إعادة الترتيب)</td><td>قلب المظلة لتصبح سلة تسوق</td></tr>
-        </table></div>
-        <p>الكتاب يذكر أيضاً استخدام الذكاء الاصطناعي في ثلاث خطوات: تحديد المشكلة، ثم اقتراح الحلول، ثم تحويل الحل إلى فكرة مشروع.</p>
-
-        <h3>التقييم المبدئي للفكرة <span class="hot">(٥ معايير)</span></h3>
-        <p>المعرفة والخبرات، القدرة المالية، طلب السوق، الرغبة الشخصية، الإمكانات البشرية.</p>
-        <p><b>التقييم الحسابي:</b> وزّع <mark>١٠٠ درجة</mark> على المعايير (لا يلزم أن تكون متساوية)، والفكرة الأعلى مجموعاً هي الأفضل.</p>
-        <div class="tbl"><table>
-          <tr><th>الدرجة</th><th>الفكرة</th></tr>
-          <tr><td>٣٠–٣٥</td><td>ريادية قوية</td></tr><tr><td>١٨–٣٠</td><td>ريادية متوسطة</td></tr><tr><td>١٠–١٨</td><td>ضعيفة</td></tr><tr><td>٥–١٠</td><td>غير ريادية</td></tr>
-        </table></div>
-        <p>الكتاب يذكر الاستزراع السمكي كمجال مهم في المملكة بسبب تدني استهلاك الأسماك مقارنة بالمعدلات العالمية، ويتوافق مع رؤية 2030 (مثال: سيباس البحر الأحمر).</p>
-      </div>
-    </details>
-
-    <details class="sess">
-      <summary><span class="num">٤</span><h2>المملكة وريادة الأعمال<span class="pg">صفحات الكتاب ٧٠–٧٩</span></h2></summary>
-      <div class="body">
-        <h3>تاريخ ريادة الأعمال في المملكة</h3>
-        <ul>
-          <li>التجارة جزء من حياة السعوديين قبل اكتشاف النفط، والأسر كانت تدعم أبناءها ماديّاً.</li>
-          <li><mark>جامعة الملك سعود عام ٢٠٠٨</mark> أنشأت أول مركز لريادة الأعمال في المملكة، وأخرجت حاضناته <mark>١٣ مشروعاً</mark>.</li>
-          <li>بعد حوالي سنة: حاضنة <mark>بادر</mark> للتقنية في مدينة الملك عبدالعزيز للعلوم والتقنية، ثم جمعية ريادة الأعمال.</li>
-          <li>تحولت مراكز المنشآت الصغيرة في المؤسسة العامة للتدريب التقني والمهني إلى <mark>المعهد الوطني لريادة الأعمال</mark>.</li>
-        </ul>
-
-        <h3>دور المملكة في دعم ريادة الأعمال</h3>
-        <ul>
-          <li>مكانة متقدمة عالمياً وفي الشرق الأوسط في تقديم التسهيلات.</li>
-          <li>أنشأت <mark>الهيئة العامة للمنشآت الصغيرة والمتوسطة</mark> بشخصية اعتبارية <mark>مستقلة مالياً وإدارياً</mark>. المنشآت التي تخدمها تمثل <mark>أكثر من ٩٢٪</mark> من المنشآت التجارية.</li>
-          <li>الجامعات تدرّس مقررات ريادة الأعمال وتنظم المؤتمرات والندوات.</li>
-          <li>مراكز متخصصة لريادة الأعمال داخل الجامعات.</li>
-          <li>برامج دعم من القطاعين العام والخاص.</li>
-        </ul>
-
-        <h3>تحديات ريادة الأعمال في السعودية <span class="hot">(٤)</span></h3>
-        <div class="tbl"><table>
-          <tr><th>التحدي</th><th>المعنى</th></tr>
-          <tr><td><b>اجتماعية</b></td><td>تفضيل الوظيفة الحكومية (دخل ثابت وأمان) ونظرة دونية لبعض المهن</td></tr>
-          <tr><td><b>شخصية</b></td><td>نقص مهارات التخطيط ودراسة السوق والإدارة</td></tr>
-          <tr><td><b>تشريعية</b></td><td><mark>البيروقراطية</mark> تضيّع وقت الرواد وتزيد تردد المستثمرين</td></tr>
-          <tr><td><b>مالية</b></td><td>التمويل، بسبب حداثة الأفكار والخوف من عدم قبول السوق</td></tr>
-        </table></div>
-
-        <h3>رؤية 2030 ومستقبل ريادة الأعمال</h3>
-        <p>ركزت في <mark>المحور الثاني (اقتصاد مزدهر)</mark> على تنويع القاعدة الاقتصادية لزيادة الموارد غير النفطية:</p>
-        <ul>
-          <li>بيئة وأنظمة ميسّرة للمنشآت الصغيرة والمتوسطة والأسر المنتجة</li>
-          <li>رفع مساهمة المنشآت في الناتج المحلي <mark>من ٢٠٪ إلى ٣٥٪</mark></li>
-          <li>تيسير التمويل بما يتوافق مع <mark>الشريعة الإسلامية</mark></li>
-          <li>دعم التسويق الإلكتروني ومساعدة المنشآت على التصدير</li>
-          <li>حاضنات الأعمال ومؤسسات التدريب و<mark>صناديق رأس المال الجريء</mark></li>
-          <li>دعم <mark>الأسر المنتجة</mark> بتمويل المشروعات متناهية الصغر، وتحفيز القطاع غير الربحي</li>
-        </ul>
-
-        <h3>قصص نجاح سعودية</h3>
-        <p><b>محمد بن إبراهيم السبيعي:</b> من العصاميين. بدأ العمل في سن <mark>١١</mark> بعد وفاة والده، وعمل في مكة مع عمه ناصر. عمل في الحكومة ثم اتجه إلى <mark>الصرافة</mark> مستغلاً مواسم العمرة والحج. من مؤسسي <mark>بنك البلاد</mark>، وله مؤسسات خيرية.</p>
-        <p><b>مضاوي الحسون:</b> كانت مديرة مدرسة ثانوية. <mark>أول امرأة تدير بنكاً للسيدات</mark> في المملكة. عام <mark>٢٠٠٦</mark> كانت من أوائل النساء المرشحات لانتخابات الغرفة التجارية في جدة. كُرّمت في خطاب الرئيس الأمريكي في اليوم العالمي للمرأة <mark>مارس ٢٠٠٨</mark>.</p>
-
-        <h3>ريادة الأعمال الاجتماعية</h3>
-        <div class="key">إحداث نشاط ذي قيمة اجتماعية، له سمة الابتكارية، يهدف إلى إحداث تغيير بيئي من خلال حل مشكلة اجتماعية أو خلق فرص أو مواجهة مخاطر اجتماعية، وقد يحقق عوائد اقتصادية.</div>
-        <p><b>سماتها <span class="hot">(٩)</span>:</b></p>
-        <ol>
-          <li>نشاط ذو قيمة اجتماعية</li>
-          <li>الابتكارية</li>
-          <li>التغيير البيئي</li>
-          <li>حل مشكلة اجتماعية</li>
-          <li><b>الاستدامة:</b> <mark>العلامة الفارقة بينها وبين العمل الخيري التقليدي</mark></li>
-          <li><b>الاستمرارية:</b> ليست مؤقتة</li>
-          <li>خلق الفرص</li>
-          <li>مواجهة مخاطر اجتماعية</li>
-          <li><b>الاستباقية:</b> استشعار مخاطر اجتماعية قد تحدث مستقبلاً</li>
-        </ol>
-        <p><b>الربح فيها:</b> لا مانع منه، لكنه <mark>ليس الغاية</mark>، ويُستثمر في استمرارية النشاط.</p>
-      </div>
-    </details>
+  <!-- PRACTICE -->
+  <section id="v-prac" hidden>
+    <div class="qbar">
+      <label class="row"><span>الجلسة</span> <select id="pracSel"></select></label>
+      <span class="score" id="pracScore"></span>
+    </div>
+    <div id="pracList"></div>
+    <div class="row"><button class="btn" id="pracReset" type="button">أعد خلط الأسئلة</button></div>
   </section>
 
-  <!-- QUIZ -->
-  <section id="v-quiz" hidden>
-    <div class="qbar">
-      <span class="score" id="score">٠ / ٣٠</span>
-      <button class="btn" id="reset">ابدأ من جديد</button>
+  <!-- MOCK -->
+  <section id="v-mock" hidden>
+    <div id="mockStart" class="stack">
+      <div class="card stack">
+        <h2>اختبار تجريبي <span class="en">Mock final</span></h2>
+        <p style="margin:0">أسئلة عشوائية من كل الجلسات بالتساوي، مع مؤقت. لا تظهر الإجابات إلا بعد التسليم، مثل الاختبار الحقيقي.</p>
+        <p class="tr">Random questions spread across all sessions, with a timer. Answers show only after you submit.</p>
+        <div class="row">
+          <button class="btn primary" data-mock="20,30" type="button">٢٠ سؤال · ٣٠ دقيقة</button>
+          <button class="btn primary" data-mock="40,60" type="button">٤٠ سؤال · ٦٠ دقيقة</button>
+          <button class="btn" data-mock="60,90" type="button">٦٠ سؤال · ٩٠ دقيقة</button>
+        </div>
+        <p class="muted" style="margin:0">الاختبار النصفي كان ٢٠ سؤالاً في ٣٠ دقيقة. ابدأ به، ثم جرّب الأطول.</p>
+      </div>
+      <div class="card" id="mockHistory" hidden></div>
     </div>
-    <div id="qs"></div>
-    <div class="result" id="result" hidden></div>
+    <div id="mockRun" hidden>
+      <div class="sticky-bar qbar"><span class="timer" id="mockTimer">00:00</span><span class="score" id="mockProg"></span><button class="btn primary" id="mockSubmit" type="button">سلّم الاختبار</button></div>
+      <div id="mockResult" class="result" hidden></div>
+      <div id="mockList"></div>
+      <div class="row"><button class="btn" id="mockAgain" type="button" hidden>اختبار جديد</button></div>
+    </div>
+  </section>
+
+  <!-- MISTAKES -->
+  <section id="v-miss" hidden>
+    <div class="qbar"><span class="score" id="missScore"></span><button class="btn" id="missClear" type="button">امسح الكل</button></div>
+    <div id="missList"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="v-cards" hidden class="stack">
+    <div class="row">
+      <label class="row"><span>المجموعة</span> <select id="cardSel"></select></label>
+      <button class="btn" id="cardShuffle" type="button">اخلط</button>
+    </div>
+    <div class="card flash" id="flash" role="button" tabindex="0" aria-live="polite"></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn" id="cardPrev" type="button">→ السابق</button>
+      <span class="muted" id="cardPos"></span>
+      <button class="btn primary" id="cardNext" type="button">التالي ←</button>
+    </div>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section id="v-gloss" hidden class="stack">
+    <input type="search" id="glossQ" placeholder="ابحث بالعربي أو English…" aria-label="Search glossary">
+    <div class="tbl"><table class="gloss"><thead><tr><th>الجلسة</th><th>المصطلح</th><th>English</th></tr></thead><tbody id="glossBody"></tbody></table></div>
   </section>
 </div>
 
+<script src="summaries.js"></script>
+<script src="questions.js"></script>
 <script>
-const Q=[
-["«إنشاء عمل حر يتسم بالإبداع ويتصف بالمخاطرة» تعريف لريادة الأعمال حسب:",["Daft","الشميمري","Bob Eberle","الحمادي"],1,"تعريف الشميمري. أما Daft فعرّفها بأنها عملية بدء عمل تجاري وتنظيم الموارد مع افتراض المخاطر والمنافع."],
-["الشخص الذي لديه الإرادة والقدرة والإبداع لتحويل فكرة جديدة إلى مشروع ريادي هو:",["المستثمر","المدير","رائد الأعمال","صاحب المنشأة الصغيرة"],2,"هذا تعريف رائد الأعمال في الكتاب."],
-["العلاقة بين المخاطرة والعائد:",["عكسية","لا توجد علاقة","ارتباط إيجابي","ارتباط سلبي"],2,"كلما زادت المخاطرة زاد العائد المتوقع، والمخاطرة يجب أن تكون مدروسة."],
-["أهمية ريادة الأعمال في دعم الاقتصاد تتوافق مع أي محور من رؤية 2030؟",["مجتمع حيوي","اقتصاد مزدهر","وطن طموح","جميع ما سبق"],1,"المحور الثاني: اقتصاد مزدهر."],
-["أيّ مما يلي ليس من التحديات التي تواجه رائد الأعمال؟",["ساعات العمل الطويلة","الإحباط الناشئ عن الفشل","الدخل الثابت","تحمّل المسؤولية الكاملة"],2,"التحدي هو عدم استقرار الدخل، وليس الدخل الثابت."],
-["«جوهر الاستثمار الحر والقوة الدافعة لزيادة الثروة» يصف سمة:",["الحماس","الإبداع","التخطيط","المخاطرة"],1,"الإبداع جوهر الاستثمار الحر."],
-["من عوامل نجاح رائد الأعمال: تحمّل مسؤولية حياتك بنسبة:",["٥٠٪","٨٠٪","٩٠٪","١٠٠٪"],3,"تحمّل مسؤولية حياتك بنسبة ١٠٠٪."],
-["متطلبات الابتكار الاجتماعي تشمل شراكات بين القطاعات:",["الحكومي والخاص فقط","الحكومي والخاص وغير الربحي","الخاص وغير الربحي فقط","الحكومي فقط"],1,"شراكات بين القطاع الحكومي والخاص وغير الربحي."],
-["في استبيان سمات رائد الأعمال، المجموع الذي يؤهلك لتكون صاحب عمل:",["١٢٥ فأكثر","١٥٠ فأكثر","١٧٥ فأكثر","٢٠٠ فأكثر"],2,"١٧٥ من أصل ٢٥٠."],
-["Fred Smith حصل على تقدير ___ في مشروعه الجامعي:",["ممتاز","جيد جداً","مقبول","راسب"],2,"أعطاه أستاذه تقدير «مقبول»، ورفض أن يعدّل الفكرة."],
-["المشروع المستقل في ملكيته وإدارته، وغالباً يستحوذ على حصة من السوق، هو:",["الشركة المساهمة","المشروع الصغير والمتوسط","الشركة القابضة","المشروع الحكومي"],1,"هذا تعريف المشروع الصغير والمتوسط."],
-["عدد العمالة في المنشأة الصغيرة حسب التعريف السعودي:",["١–٥","٦–٤٩","٥٠–٢٤٩","١٠–٩٩"],1,"متناهية الصغر ١–٥، صغيرة ٦–٤٩، متوسطة ٥٠–٢٤٩."],
-["مبيعات المنشأة متناهية الصغر لا تزيد عن:",["مليون ريال","٣ ملايين ريال","٥ ملايين ريال","٤٠ مليون ريال"],1,"لا تزيد عن ٣ ملايين ريال."],
-["المنشأة المتوسطة مبيعاتها:",["٣ إلى أقل من ٤٠ مليون","٤٠ إلى أقل من ٢٠٠ مليون","أكثر من ٢٠٠ مليون","١٠ إلى ١٠٠ مليون"],1,"٤٠ مليون إلى أقل من ٢٠٠ مليون."],
-["تُعد ___ «الهاجس الأكبر» لأي مشروع صغير أو متوسط:",["التمويل","المنافسة","الإجراءات الحكومية","تكاليف التشغيل"],1,"المنافسة هي الهاجس الأكبر، وحلها الدراسة التسويقية الدقيقة."],
-["من سمات المشروعات الصغيرة والمتوسطة:",["الفصل بين الملكية والإدارة","عدم الفصل بين الملكية والإدارة","الاعتماد على تقنيات معقدة","رأس مال مرتفع"],1,"المالك هو المدير غالباً."],
-["تمثل المشروعات الصغيرة في أمريكا ___ من إجمالي المشروعات:",["٣٤٪","٥٨٪","٨٨٪","٩٧٪"],3,"٩٧٪ من المشروعات، و٣٤٪ من الناتج، و٥٨٪ من الوظائف."],
-["الميزة التنافسية التي اشتهرت بها باجة:",["الأسعار المنخفضة","تحميص المكسرات أمام العملاء","التوصيل المجاني","التصدير للخارج"],1,"تحميص المكسرات أمام العملاء داخل المحل."],
-["في المشروع الريادي يكون التمويل غالباً:",["شخصياً","من مستثمرين وجولات استثمارية","قروضاً بنكية فقط","حكومياً فقط"],1,"المنشأة الصغيرة تمويلها شخصي، والمشروع الريادي من المستثمرين."],
-["أيّ مما يلي ليس من دوافع إنشاء المشروع الصغير؟",["تحقيق الذات","الاستقلالية","الرغبة في تحقيق الأرباح","الحصول على وظيفة حكومية"],3,"الدوافع ثلاثة: تحقيق الذات، الاستقلالية، الرغبة في الربح."],
-["مثال على «أعمال ابتكارية مطورة من أفكار وتكنولوجيا متوفرة»:",["آبل (ستيف جوبز)","التعلم عن بعد","المصاصة الورقية","FedEx"],1,"آبل مثال على الأعمال الابتكارية البحتة، والتعلم عن بعد مثال على المطوّرة."],
-["المشروعات التي لا تنتج سلعاً ملموسة بل تقدم خدمة مباشرة للمستهلك:",["الصناعية","الزراعية","الخدمية","التجارية"],2,"المشروعات الخدمية، مثل التعليم والصحة والبنوك."],
-["صاحب أداة SCAMPER:",["Fred Smith","Bob Eberle","Daft","Joseph Fredman"],1,"اقترحها Bob Eberle."],
-["«قلب المظلة لتصبح سلة تسوق» مثال على:",["التكييف","الحذف","العكس / إعادة الترتيب","الاستبدال"],2,"R = Reverse / Rearrange."],
-["«الطائرة مع السيارة» مثال على استراتيجية:",["التجميع (الدمج)","التعديل","التكييف","الاستخدام في أغراض أخرى"],0,"C = Combine."],
-["أيّ مما يلي ليس من خطوات تقييم الفكرة الريادية؟",["مستوى الإنتاج","الصعوبات التقنية","عدد المؤسسين","المبيعات السنوية وهامش الربح"],2,"الخطوات السبع لا تشمل عدد المؤسسين."],
-["أول مركز لريادة الأعمال في المملكة أُنشئ في:",["بادر ٢٠٠٦","جامعة الملك سعود ٢٠٠٨","منشآت ٢٠١٦","جامعة الملك عبدالعزيز ٢٠١٠"],1,"جامعة الملك سعود عام ٢٠٠٨، وأخرج ١٣ مشروعاً."],
-["تستهدف رؤية 2030 رفع مساهمة المنشآت الصغيرة والمتوسطة في الناتج المحلي من ٢٠٪ إلى:",["٢٥٪","٣٠٪","٣٥٪","٥٠٪"],2,"من ٢٠٪ إلى ٣٥٪."],
-["البيروقراطية تُعد من التحديات:",["الاجتماعية","الشخصية","التشريعية","المالية"],2,"تحديات تشريعية. وتفضيل الوظيفة الحكومية تحدٍّ اجتماعي."],
-["العلامة الفارقة بين ريادة الأعمال الاجتماعية والعمل الخيري التقليدي:",["الاستباقية","الاستدامة","الربح","الابتكارية"],1,"الاستدامة هي العلامة الفارقة."]
-];
-const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-const letters=["أ","ب","ج","د"];
-let answered=0,correct=0;
-const box=document.getElementById("qs"),scoreEl=document.getElementById("score"),res=document.getElementById("result");
-function render(){
-  box.innerHTML="";answered=0;correct=0;res.hidden=true;upd();
-  Q.forEach((q,i)=>{
-    const d=document.createElement("div");d.className="q";
-    d.innerHTML=`<p class="qt"><span class="qn">سؤال ${ar(i+1)}</span><br>${q[0]}</p><div class="opts"></div><p class="why" hidden></p>`;
-    const o=d.querySelector(".opts"),why=d.querySelector(".why");
-    q[1].forEach((t,j)=>{
-      const b=document.createElement("button");b.type="button";b.textContent=`${letters[j]}) ${t}`;
-      b.onclick=()=>{
-        o.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("right")});
-        if(j===q[2]){correct++;why.textContent="✓ صح. "+q[3]}else{b.classList.add("wrong");why.textContent="✗ خطأ. "+q[3]}
-        why.hidden=false;answered++;upd();
-      };
-      o.appendChild(b);
-    });
-    box.appendChild(d);
+(function(){
+const Q = window.Q, S = window.SESSIONS, U = window.UNITS, G = window.GLOSS;
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const L = ["أ","ب","ج","د"];
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const sessName = id => S.find(s => s.id === id).ar;
+$("countChip").textContent = AR(Q.length) + " سؤالاً";
+
+/* ---------- theme + English ---------- */
+const root = document.documentElement;
+function setTheme(t){ root.dataset.theme = t; $("themeBtn").textContent = t === "light" ? "☾ داكن" : "☀ أبيض"; store.set("theme", t); }
+setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+$("themeBtn").onclick = () => setTheme(root.dataset.theme === "light" ? "dark" : "light");
+function setEn(on){ document.body.classList.toggle("no-en", !on); $("enBtn").setAttribute("aria-pressed", on); store.set("en", on); }
+setEn(store.get("en", true));
+$("enBtn").onclick = () => setEn(document.body.classList.contains("no-en"));
+
+/* ---------- stats + mistakes ---------- */
+let stats = store.get("stats", {});     // {session: [answered, correct]}
+let miss = store.get("miss", []);        // question indices
+function record(i, ok){
+  const s = Q[i][0]; const st = stats[s] || [0,0]; st[0]++; if (ok) st[1]++; stats[s] = st; store.set("stats", stats);
+  const has = miss.indexOf(i);
+  if (!ok && has < 0) miss.push(i);
+  store.set("miss", miss); updBadge();
+}
+function clearMiss(i){ const k = miss.indexOf(i); if (k >= 0){ miss.splice(k,1); store.set("miss", miss); updBadge(); } }
+function updBadge(){ const b = $("missBadge"); b.textContent = AR(miss.length); b.hidden = !miss.length; }
+updBadge();
+
+/* ---------- question card ---------- */
+// mode "instant": shows result on click. mode "exam": only marks the pick.
+function qCard(i, n, mode, onAnswer){
+  const q = Q[i]; const order = shuffle([0,1,2,3]);
+  const d = document.createElement("div"); d.className = "q"; d.dataset.i = i;
+  d.innerHTML = `<div class="qn"><span>سؤال ${AR(n)}</span><span>الجلسة ${AR(q[0])}: ${sessName(q[0])}</span></div>
+    <p class="qt">${q[1]}</p><p class="qe">${q[2]}</p><div class="opts"></div><div class="why" hidden></div>`;
+  const box = d.querySelector(".opts");
+  order.forEach((o, k) => {
+    const b = document.createElement("button"); b.type = "button"; b.dataset.o = o;
+    b.innerHTML = `${L[k]}) ${q[3][o]}<span class="oe">${q[4][o]}</span>`;
+    b.onclick = () => {
+      if (mode === "exam"){ box.querySelectorAll("button").forEach(x => x.classList.remove("picked")); b.classList.add("picked"); d.dataset.pick = o; onAnswer && onAnswer(); return; }
+      reveal(d, o); onAnswer && onAnswer(o === q[5]);
+    };
+    box.appendChild(b);
   });
+  return d;
 }
-function upd(){
-  scoreEl.textContent=`${ar(correct)} / ${ar(Q.length)}  ·  أجبت ${ar(answered)}`;
-  if(answered===Q.length){
-    const p=Math.round(correct/Q.length*100);
-    res.hidden=false;
-    res.innerHTML=`<b>النتيجة: ${ar(correct)} من ${ar(Q.length)} (${ar(p)}٪)</b><br>`+(p>=90?"ممتاز، أنت جاهز. راجع الجداول مرة أخيرة واسترح.":p>=70?"جيد. ارجع للملخص في الأسئلة التي أخطأت فيها (باللون الأحمر)، ثم أعد الاختبار.":"اقرأ الملخص مرة ثانية مع التركيز على المعلّم بالبرتقالي، ثم أعد الاختبار.");
-  }
+function reveal(d, picked){
+  const q = Q[+d.dataset.i]; const ok = picked === q[5];
+  d.querySelectorAll(".opts button").forEach(x => { x.disabled = true; const o = +x.dataset.o; if (o === q[5]) x.classList.add("right"); else if (o === picked) x.classList.add("wrong"); });
+  const w = d.querySelector(".why"); w.hidden = false;
+  const right = q[3][q[5]];
+  w.innerHTML = (picked === undefined ? `<b class="no">لم تُجب.</b> ` : ok ? `<b class="ok">✓ صح.</b> ` : `<b class="no">✗ خطأ.</b> `) + `الإجابة: <b>${right}</b><span class="e">${q[6]}</span>`;
+  return ok;
 }
-document.getElementById("reset").onclick=()=>{render();window.scrollTo({top:0})};
-render();
-const tabs=document.querySelectorAll("nav.tabs button");
+
+/* ---------- PLAN ---------- */
+const DAYS = [
+  {d:"الثلاثاء ١٦", t:"اليوم: الوحدة الثانية والثالثة لأول مرة", items:[
+    "اقرأ ملخص الجلسات ٥–٨ (الخطط الثلاث ونموذج العمل). ركّز على المعلّم بالبرتقالي",
+    "حلّ مسائل نقطة التعادل وفترة الاسترداد وقائمة الدخل بنفسك على ورقة",
+    "تدريب: الجلسات ٥ و٦ و٧ و٨",
+    "اقرأ ملخص الجلسات ٩–١٢",
+    "تدريب: الجلسات ٩ و١٠ و١١ و١٢"]},
+  {d:"الأربعاء ١٧", t:"راجع الوحدة الأولى واختبر نفسك", items:[
+    "اقرأ ملخص الجلسات ١–٤ بسرعة (درستها للنصفي)",
+    "تدريب: الجلسات ١–٤",
+    "اختبار تجريبي ٢٠ سؤالاً",
+    "حلّ «أخطائي» حتى تصبح فارغة",
+    "البطاقات: الأرقام المهمة"]},
+  {d:"الخميس ١٨", t:"اختبارات كاملة", items:[
+    "اختبار تجريبي ٤٠ سؤالاً",
+    "ارجع لملخص أي جلسة لونها أحمر تحت",
+    "اختبار تجريبي ٤٠ سؤالاً آخر",
+    "«أخطائي» حتى تصبح فارغة",
+    "البطاقات: المصطلحات، ثم نم مبكراً"]},
+  {d:"الجمعة ١٩", t:"يوم الاختبار", items:[
+    "بطاقات الأرقام المهمة مرة واحدة فقط",
+    "اختبار تجريبي ٢٠ سؤالاً للإحماء",
+    "لا تبدأ شيئاً جديداً. توكّل على الله 🤲"]}
+];
+let checks = store.get("checks", {});
+$("days").innerHTML = DAYS.map((day, di) => `<div class="card day"><span class="date">${day.d} ديسمبر</span><h3>${day.t}</h3><ul class="checks">${
+  day.items.map((it, ii) => { const id = `c${di}_${ii}`; return `<li><label><input type="checkbox" id="${id}" ${checks[id] ? "checked" : ""}><span>${it}</span></label></li>`; }).join("")
+}</ul></div>`).join("");
+$("days").addEventListener("change", e => { if (e.target.type === "checkbox"){ checks[e.target.id] = e.target.checked; store.set("checks", checks); } });
+function drawBars(){
+  $("bars").innerHTML = S.map(s => {
+    const st = stats[s.id]; const p = st && st[0] ? Math.round(st[1] / st[0] * 100) : null;
+    const cls = p === null ? "" : p < 60 ? "low" : p < 80 ? "mid" : "";
+    return `<div class="bar"><span>${AR(s.id)}. ${s.ar}</span><span class="track"><span class="fill ${cls}" style="display:block;width:${p || 0}%"></span></span><span class="pct">${p === null ? "—" : AR(p) + "٪"}</span></div>`;
+  }).join("");
+}
+drawBars();
+$("resetStats").onclick = () => { stats = {}; store.set("stats", stats); drawBars(); $("resetMsg").textContent = "تم التصفير."; };
+
+/* ---------- SUMMARY ---------- */
+$("v-sum").innerHTML = U.map(u => `<p class="unit">الوحدة ${AR(u.n)}: ${u.ar} <span class="en">· Unit ${u.n}: ${u.en}</span></p>` +
+  u.s.map(id => { const s = S.find(x => x.id === id); return `<details class="sess" id="s${id}"><summary><span class="num">${AR(id)}</span><h2>${s.ar} <span class="en">${s.en}</span><span class="pg">صفحات الكتاب ${s.pages}</span></h2></summary><div class="body">${s.html}<button class="btn primary go-q" type="button" data-go="${id}">تدرّب على أسئلة هذه الجلسة ←</button></div></details>`; }).join("")
+).join("");
+$("v-sum").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b){ $("pracSel").value = b.dataset.go; renderPrac(); show("prac"); } });
+
+/* ---------- PRACTICE ---------- */
+$("pracSel").innerHTML = `<option value="all">كل الجلسات (${AR(Q.length)})</option>` + S.map(s => `<option value="${s.id}">${AR(s.id)}. ${s.ar} (${AR(Q.filter(q => q[0] === s.id).length)})</option>`).join("");
+let pr = {n:0, ok:0, total:0};
+function renderPrac(){
+  const v = $("pracSel").value;
+  let idx = Q.map((q, i) => i).filter(i => v === "all" || Q[i][0] === +v);
+  idx = shuffle(idx); pr = {n:0, ok:0, total: idx.length};
+  const list = $("pracList"); list.innerHTML = "";
+  idx.forEach((i, k) => list.appendChild(qCard(i, k + 1, "instant", ok => { pr.n++; if (ok) pr.ok++; record(i, ok); if (ok) clearMiss(i); updPrac(); })));
+  updPrac();
+}
+function updPrac(){ $("pracScore").textContent = `${AR(pr.ok)} صح من ${AR(pr.n)} · باقي ${AR(pr.total - pr.n)}`; }
+$("pracSel").onchange = renderPrac;
+$("pracReset").onclick = () => { renderPrac(); window.scrollTo({top:0}); };
+renderPrac();
+
+/* ---------- MOCK ---------- */
+let mock = null, tick = null;
+function pickBalanced(n){
+  const by = {}; shuffle(Q.map((q, i) => i)).forEach(i => (by[Q[i][0]] = by[Q[i][0]] || []).push(i));
+  const out = []; let ids = shuffle(Object.keys(by));
+  while (out.length < n && ids.length){ ids = ids.filter(id => by[id].length); for (const id of ids){ if (out.length >= n) break; out.push(by[id].pop()); } }
+  return shuffle(out);
+}
+document.querySelectorAll("[data-mock]").forEach(b => b.onclick = () => {
+  const [n, m] = b.dataset.mock.split(",").map(Number);
+  const idx = pickBalanced(n);
+  mock = {idx, end: Date.now() + m * 60000, done: false, mins: m};
+  $("mockStart").hidden = true; $("mockRun").hidden = false; $("mockResult").hidden = true; $("mockAgain").hidden = true; $("mockSubmit").hidden = false;
+  const list = $("mockList"); list.innerHTML = "";
+  idx.forEach((i, k) => list.appendChild(qCard(i, k + 1, "exam", updMock)));
+  updMock(); clearInterval(tick); tick = setInterval(updTimer, 1000); updTimer(); window.scrollTo({top:0});
+});
+function updMock(){ if (!mock) return; const a = $("mockList").querySelectorAll(".q[data-pick]").length; $("mockProg").textContent = `أجبت ${AR(a)} من ${AR(mock.idx.length)}`; }
+function updTimer(){
+  if (!mock || mock.done) return;
+  const left = Math.max(0, mock.end - Date.now()); const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+  const t = $("mockTimer"); t.textContent = AR(String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0")); t.classList.toggle("low", left < 5 * 60000);
+  if (left <= 0) submitMock();
+}
+function submitMock(){
+  if (!mock || mock.done) return; mock.done = true; clearInterval(tick);
+  let ok = 0; const per = {};
+  $("mockList").querySelectorAll(".q").forEach(d => {
+    const i = +d.dataset.i; const p = d.dataset.pick === undefined ? undefined : +d.dataset.pick;
+    const good = reveal(d, p); if (good) ok++; record(i, good); if (good) clearMiss(i);
+    const s = Q[i][0]; per[s] = per[s] || [0,0]; per[s][0]++; if (good) per[s][1]++;
+  });
+  const n = mock.idx.length, pct = Math.round(ok / n * 100), out20 = Math.round(ok / n * 20 * 10) / 10;
+  const weak = Object.keys(per).filter(s => per[s][1] / per[s][0] < .6).map(Number).sort((a,b) => a - b);
+  $("mockResult").hidden = false;
+  $("mockResult").innerHTML = `<h2>النتيجة: ${AR(ok)} من ${AR(n)} (${AR(pct)}٪) ≈ ${AR(out20)} من ٢٠</h2>
+    <p style="margin:6px 0 0">${pct >= 90 ? "ممتاز، أنت جاهز. 🔥" : pct >= 75 ? "جيد جداً. راجع أخطاءك تحت ثم جرّب مرة ثانية." : "راجع ملخص الجلسات الضعيفة ثم حلّ «أخطائي»."}</p>
+    ${weak.length ? `<p style="margin:6px 0 0">جلسات تحتاج مراجعة: ${weak.map(s => `<b>${AR(s)}. ${sessName(s)}</b>`).join("، ")}</p>` : ""}
+    <p class="muted" style="margin:6px 0 0">الأخطاء أُضيفت إلى «أخطائي». الشرح تحت كل سؤال.</p>`;
+  const hist = store.get("mockHist", []); hist.unshift({d: new Date().toLocaleDateString("ar-SA-u-ca-gregory", {day:"numeric", month:"short"}), ok, n}); store.set("mockHist", hist.slice(0, 10));
+  $("mockSubmit").hidden = true; $("mockAgain").hidden = false; drawBars(); drawHist(); window.scrollTo({top:0});
+}
+$("mockSubmit").onclick = submitMock;
+$("mockAgain").onclick = () => { mock = null; $("mockRun").hidden = true; $("mockStart").hidden = false; window.scrollTo({top:0}); };
+function drawHist(){
+  const h = store.get("mockHist", []); const box = $("mockHistory"); box.hidden = !h.length;
+  box.innerHTML = `<h2>نتائجك السابقة</h2><ul style="margin:8px 0 0;padding-inline-start:20px">${h.map(r => `<li>${r.d}: ${AR(r.ok)} من ${AR(r.n)} (${AR(Math.round(r.ok / r.n * 100))}٪)</li>`).join("")}</ul>`;
+}
+drawHist();
+
+/* ---------- MISTAKES ---------- */
+function renderMiss(){
+  const list = $("missList"); list.innerHTML = "";
+  if (!miss.length){ list.innerHTML = `<div class="card empty">لا توجد أخطاء الآن 🎉<br>كل سؤال تخطئ فيه في التدريب أو الاختبار سيظهر هنا.</div>`; $("missScore").textContent = ""; return; }
+  $("missScore").textContent = `${AR(miss.length)} سؤالاً لم تتقنه بعد`;
+  shuffle(miss.slice()).forEach((i, k) => list.appendChild(qCard(i, k + 1, "instant", ok => { record(i, ok); if (ok) clearMiss(i); $("missScore").textContent = miss.length ? `${AR(miss.length)} سؤالاً لم تتقنه بعد` : "أنهيت كل الأخطاء 🎉"; })));
+}
+$("missClear").onclick = () => { miss = []; store.set("miss", miss); updBadge(); renderMiss(); };
+
+/* ---------- FLASHCARDS ---------- */
+const FACTS = [
+ [1,"سمات رائد الأعمال: كم عددها؟","9 attributes"],[1,"عوامل نجاح رائد الأعمال","5 · مسؤولية ١٠٠٪"],[1,"المخاطرة والعائد","علاقة إيجابية · positive"],[1,"استبيان السمات: درجة التأهل","١٧٥ من ٢٥٠"],
+ [2,"متناهية الصغر","١–٥ عمال · ≤ ٣ ملايين"],[2,"صغيرة","٦–٤٩ عامل · ٣ إلى <٤٠ مليون"],[2,"متوسطة","٥٠–٢٤٩ · ٤٠ إلى <٢٠٠ مليون"],[2,"أمريكا: المشروعات الصغيرة","٩٧٪ مشروعات · ٣٤٪ ناتج · ٥٨٪ وظائف"],[2,"الهاجس الأكبر للمشروع الصغير","المنافسة · competition"],
+ [3,"SCAMPER","Bob Eberle · ٧ استراتيجيات"],[3,"المصاصة القابلة للطي","Joseph Fredman · ١٩٣٧"],[3,"خطوات تقييم الفكرة","7 steps"],
+ [4,"أول مركز ريادة","جامعة الملك سعود ٢٠٠٨ · ١٣ مشروعاً"],[4,"رؤية 2030: مساهمة المنشآت","من ٢٠٪ إلى ٣٥٪"],[4,"منشآت في السعودية","أكثر من ٩٢٪ من المنشآت"],[4,"البيروقراطية","تحدٍّ تشريعي · legislative"],
+ [5,"Burger King","+١٤٪ أرباح · ألعاب بـ ٤$"],[5,"Thor","٣٠ → ١٥٠ مليون$ في ٣ أعوام"],[5,"SWOT داخلي","S + W"],[5,"SWOT خارجي","O + T"],[5,"4P","Product · Price · Place · Promotion"],
+ [6,"نقطة التعادل","الثابتة ÷ (السعر − المتغيرة للوحدة)"],[6,"١٠٠٠٠ ÷ (١٠ − ٦)","٢٥٠٠ وحدة"],[6,"١٨٠٠٠ ÷ (٢٥ − ١٥)","١٨٠٠ وحدة"],[6,"تكلفة الوحدة","الكلية ÷ عدد الوحدات"],[6,"القدرة الإنتاجية","١٠٣٪–١٠٨٪ من المبيعات"],[6,"Nestlé","١٨٦٧ · لاكتوز فارينا"],
+ [7,"معادلة الميزانية","الأصول = الالتزامات + حقوق الملكية"],[7,"الزكاة","٢.٥٪"],[7,"فترة الاسترداد","الاستثمارية ÷ متوسط التدفقات السنوية"],[7,"أفضل مشروع","أقصر فترة استرداد"],[7,"الزامل","بدأ بـ ١٥٠ ألف ريال"],
+ [8,"أحجار نموذج العمل","٩ أحجار · ٤ مجالات"],[8,"عناصر خطة العمل","٩ عناصر"],
+ [9,"مراحل العرض","٣: قبل · أثناء · بعد"],[9,"أغراض العرض","٦"],[9,"مهارات المقدم","٧"],
+ [10,"Macro تؤثر على","الاستراتيجيات"],[10,"Micro تؤثر على","العمليات التشغيلية · وهي الأكثر تأثيراً"],[10,"متغيرات Macro","٧"],[10,"متغيرات Micro","٥"],
+ [11,"مهام التكنولوجيا","إنجاز · أداء · إنتاج"],[11,"أهداف التكنولوجيا","وقت · جهد · تكلفة"],[11,"Netflix","+٢٥٪ مشاهدات سنوياً"],[11,"Rayz","٢٠١٢ · ٣٠ عضواً"],
+ [12,"الحاضنات","٦ أشهر – ٣ سنوات"],[12,"المسرعات","٦ أسابيع – ٣ أشهر"],[12,"رواد الأعمال حسب التعليم","١٠٪ · ٣٥٪ · ٥٥٪"],[12,"ترتيب المملكة","١٣ عالمياً · ١ في الشرق الأوسط"],[12,"معهد ريادة الأعمال","مركز ١٤٢٩هـ · معهد ١٤٣١هـ"],[12,"مصادر التمويل","٨"],[12,"التمكين والتطوير","٤"]
+];
+$("cardSel").innerHTML = `<option value="facts">الأرقام المهمة (${AR(FACTS.length)})</option><option value="all">كل المصطلحات (${AR(G.length)})</option>` + S.map(s => `<option value="${s.id}">مصطلحات ${AR(s.id)}. ${s.ar}</option>`).join("");
+let deck = [], pos = 0, flipped = false;
+function buildDeck(){ const v = $("cardSel").value; deck = v === "facts" ? FACTS.slice() : G.filter(g => v === "all" || g[0] === +v); pos = 0; flipped = false; drawCard(); }
+function drawCard(){
+  const c = deck[pos]; if (!c){ $("flash").innerHTML = ""; return; }
+  $("flash").innerHTML = flipped ? `<div><div class="back">${c[2]}</div><div class="hint">${c[1]}</div></div>` : `<div><div class="front">${c[1]}</div><div class="hint">الجلسة ${AR(c[0])} · اضغط لترى الإجابة</div></div>`;
+  $("cardPos").textContent = `${AR(pos + 1)} / ${AR(deck.length)}`;
+}
+const flip = () => { flipped = !flipped; drawCard(); };
+$("flash").onclick = flip; $("flash").onkeydown = e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); } };
+$("cardNext").onclick = () => { pos = (pos + 1) % deck.length; flipped = false; drawCard(); };
+$("cardPrev").onclick = () => { pos = (pos - 1 + deck.length) % deck.length; flipped = false; drawCard(); };
+$("cardShuffle").onclick = () => { deck = shuffle(deck); pos = 0; flipped = false; drawCard(); };
+$("cardSel").onchange = buildDeck; buildDeck();
+
+/* ---------- GLOSSARY ---------- */
+function drawGloss(){
+  const t = $("glossQ").value.trim().toLowerCase();
+  const rows = G.filter(g => !t || g[1].includes(t) || g[2].toLowerCase().includes(t));
+  $("glossBody").innerHTML = rows.map(g => `<tr><td>${AR(g[0])}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join("") || `<tr><td colspan="3" class="empty">لا توجد نتائج</td></tr>`;
+}
+$("glossQ").oninput = drawGloss; drawGloss();
+
+/* ---------- tabs ---------- */
+const tabs = document.querySelectorAll("nav.tabs button");
 function show(v){
-  tabs.forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
-  ["plan","sum","quiz"].forEach(x=>document.getElementById("v-"+x).hidden=x!==v);
+  tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.v === v));
+  ["plan","sum","prac","mock","miss","cards","gloss"].forEach(x => $("v-" + x).hidden = x !== v);
+  if (v === "miss") renderMiss();
+  if (v === "plan") drawBars();
   window.scrollTo({top:0});
 }
-tabs.forEach(t=>t.onclick=()=>show(t.dataset.v));
-document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=e=>{e.preventDefault();show(b.dataset.goto)});
-const th=document.getElementById("theme"),root=document.documentElement;
-function setTheme(t){root.dataset.theme=t;th.textContent=t==="light"?"☾ داكن":"☀ أبيض";try{localStorage.setItem("theme",t)}catch(e){}}
-setTheme(root.dataset.theme==="dark"?"dark":"light");
-th.onclick=()=>setTheme(root.dataset.theme==="light"?"dark":"light");
-document.querySelectorAll(".steps input").forEach(c=>{
-  try{c.checked=localStorage.getItem(c.id)==="1"}catch(e){}
-  c.onchange=()=>{try{localStorage.setItem(c.id,c.checked?"1":"0")}catch(e){}};
-});
+tabs.forEach(t => t.onclick = () => show(t.dataset.v));
+})();
 </script>
 </body>
 </html>
